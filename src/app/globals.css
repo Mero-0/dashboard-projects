@@ -1,0 +1,166 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── CSS Custom Properties ─────────────────────────────────────────────── */
+:root {
+  --bg-base:     #0a0a0f;
+  --bg-surface:  #111118;
+  --bg-elevated: #1a1a24;
+  --bg-card:     #16161f;
+
+  --border:        #2a2a3a;
+  --border-strong: #3a3a50;
+
+  --accent:     #6c63ff;
+  --accent-light: #8b85ff;
+  --accent-dim:   rgba(108, 99, 255, 0.15);
+
+  --text-primary:   #f0f0f8;
+  --text-secondary: #9090aa;
+  --text-muted:     #5a5a70;
+
+  --status-active:         #22d3a5;
+  --status-active-dim:     rgba(34, 211, 165, 0.12);
+  --status-completed:      #6c63ff;
+  --status-completed-dim:  rgba(108, 99, 255, 0.12);
+  --status-paused:         #f59e0b;
+  --status-paused-dim:     rgba(245, 158, 11, 0.12);
+  --status-cancelled:      #ef4444;
+  --status-cancelled-dim:  rgba(239, 68, 68, 0.12);
+
+  /* next/font injects --font-syne and --font-body on <html> — do NOT
+     redefine them here (would create circular references). */
+}
+
+/* ─── Base reset ─────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-body), 'Segoe UI', sans-serif;
+  min-height: 100vh;
+}
+
+/* Focus ring */
+*:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar       { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-surface); }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+/* Noise texture overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.4;
+}
+
+/* ─── Keyframe animations ────────────────────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes shimmer {
+  0%   { background-position: -1000px 0; }
+  100% { background-position:  1000px 0; }
+}
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* ─── Component layer ────────────────────────────────────────────────────── */
+@layer components {
+
+  /* Animations ─────────────────────────────────────────────────────────── */
+  .animate-fade-up  { animation: fadeUp  0.4s ease forwards; }
+  .animate-fade-in  { animation: fadeIn  0.3s ease forwards; }
+  .animate-spin-btn { animation: spin    1s linear infinite; }
+
+  /* Stagger container — nth-child can't be expressed in Tailwind */
+  .stagger-children > * {
+    opacity: 0;
+    animation: fadeUp 0.4s ease forwards;
+  }
+  .stagger-children > *:nth-child(1) { animation-delay:   0ms; }
+  .stagger-children > *:nth-child(2) { animation-delay:  60ms; }
+  .stagger-children > *:nth-child(3) { animation-delay: 120ms; }
+  .stagger-children > *:nth-child(4) { animation-delay: 180ms; }
+  .stagger-children > *:nth-child(5) { animation-delay: 240ms; }
+  .stagger-children > *:nth-child(6) { animation-delay: 300ms; }
+  .stagger-children > *:nth-child(7) { animation-delay: 360ms; }
+  .stagger-children > *:nth-child(8) { animation-delay: 420ms; }
+
+  /* Glass card ─────────────────────────────────────────────────────────── */
+  .glass-card {
+    @apply bg-card border border-line rounded-xl transition-all duration-200;
+  }
+  .glass-card:hover {
+    border-color: var(--border-strong);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  }
+
+  /* Skeleton ───────────────────────────────────────────────────────────── */
+  .skeleton {
+    border-radius: 6px;
+    background: linear-gradient(
+      90deg,
+      var(--bg-elevated) 25%,
+      var(--border) 50%,
+      var(--bg-elevated) 75%
+    );
+    background-size: 1000px 100%;
+    animation: shimmer 1.5s infinite linear;
+  }
+
+  /* Progress bar ───────────────────────────────────────────────────────── */
+  .progress-bar {
+    @apply h-1 bg-line rounded-sm overflow-hidden;
+  }
+  .progress-bar-fill {
+    @apply h-full rounded-sm;
+    background: linear-gradient(90deg, var(--accent), var(--accent-light));
+    transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Form input ─────────────────────────────────────────────────────────── */
+  .field-input {
+    @apply w-full bg-canvas border border-line rounded-lg text-primary text-sm
+           px-3.5 py-2.5 outline-none transition-all duration-200;
+    font-family: var(--font-body), sans-serif;
+  }
+  .field-input::placeholder { color: var(--text-muted); }
+  .field-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-dim);
+  }
+
+  /* Sidebar active indicator — ::before pseudo can't be done in Tailwind */
+  .sidebar-link-active::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 3px;
+    height: 60%;
+    background: var(--accent);
+    border-radius: 0 2px 2px 0;
+  }
+}
