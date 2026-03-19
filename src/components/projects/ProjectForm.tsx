@@ -13,8 +13,6 @@ import {
 } from '@/constants/projects';
 import { NewProjectInput, ProjectStatus, ProjectPriority, FormErrors } from '@/types';
 
-// ─── Sub-components (module-level for stable identity across renders) ─────────
-
 function FieldLabel({ text, required }: { text: string; required?: boolean }) {
   return (
     <label className="block text-[0.8rem] font-semibold text-secondary tracking-[0.02em] mb-1.5">
@@ -29,13 +27,6 @@ function FieldError({ msg }: { msg?: string }) {
   return <p className="text-[0.75rem] text-red-500 mt-[5px]">{msg}</p>;
 }
 
-// ─── Main component ───────────────────────────────────────────────────────────
-
-/**
- * ProjectForm — Client Component
- * Self-contained. Uses useState, useEffect, useCallback.
- * On submit: navigates to the new project's detail page.
- */
 export default function ProjectForm() {
   const router         = useRouter();
   const { addProject } = useProjects();
@@ -46,10 +37,8 @@ export default function ProjectForm() {
   const [submitting, setSubmitting] = useState(false);
   const [success,    setSuccess]    = useState(false);
 
-  // useEffect: autofocus on mount
   useEffect(() => { titleRef.current?.focus(); }, []);
 
-  // useCallback: generic field handler
   const handleChange = useCallback(
     (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
       const { name, value } = e.target;
@@ -59,17 +48,14 @@ export default function ProjectForm() {
     [],
   );
 
-  // useCallback: status pill selection
   const handleStatusSelect = useCallback((status: ProjectStatus) => {
     setForm((prev) => ({ ...prev, status }));
   }, []);
 
-  // useCallback: priority pill selection
   const handlePrioritySelect = useCallback((priority: ProjectPriority) => {
     setForm((prev) => ({ ...prev, priority }));
   }, []);
 
-  // useCallback: submit — validation inlined so all deps are explicit
   const handleSubmit = useCallback(async () => {
     const newErrors: FormErrors = {};
     if (!form.title.trim())

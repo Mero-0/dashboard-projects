@@ -1,8 +1,5 @@
 'use client';
 
-// error.tsx — Client Component (Next.js requires Error Boundaries to be Client Components)
-// Catches runtime errors within the [id] route segment.
-
 import { useEffect } from 'react';
 import Link from 'next/link';
 
@@ -13,7 +10,6 @@ interface ErrorProps {
 
 export default function ProjectDetailError({ error, reset }: ErrorProps) {
   useEffect(() => {
-    // In production, forward to an error tracking service (e.g. Sentry)
     console.error('[ProjectDetail] Runtime error:', error);
   }, [error]);
 

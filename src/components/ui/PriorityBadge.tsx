@@ -5,7 +5,6 @@ interface PriorityBadgeProps {
   priority: ProjectPriority;
 }
 
-/** PriorityBadge — no 'use client' needed */
 export default function PriorityBadge({ priority }: PriorityBadgeProps) {
   const cls = PRIORITY_BADGE_CLASSES[priority];
 

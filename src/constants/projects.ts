@@ -1,7 +1,5 @@
 import { ProjectPriority, ProjectStatus } from '@/types';
 
-// ─── Status display config (CSS variables — used in @layer components CSS) ──
-
 export interface StatusConfig {
   label: string;
   color: string;
@@ -15,9 +13,6 @@ export const STATUS_CONFIG: Record<ProjectStatus, StatusConfig> = {
   Cancelado:  { label: 'Cancelado',   color: 'var(--status-cancelled)', bg: 'var(--status-cancelled-dim)' },
 };
 
-// ─── Status Tailwind classes ──────────────────────────────────────────────────
-
-/** Badge display (StatusBadge component) */
 export const STATUS_BADGE_CLASSES: Record<
   ProjectStatus,
   { text: string; bg: string; border: string }
@@ -28,7 +23,6 @@ export const STATUS_BADGE_CLASSES: Record<
   Cancelado:  { text: 'text-status-cancelled', bg: 'bg-status-cancelled-dim', border: 'border-[rgba(239,68,68,0.2)]'   },
 };
 
-/** Form button — active state classes */
 export const STATUS_BTN_ACTIVE: Record<
   ProjectStatus,
   { border: string; text: string; bg: string }
@@ -38,8 +32,6 @@ export const STATUS_BTN_ACTIVE: Record<
   'En Pausa': { border: 'border-status-paused',    text: 'text-status-paused',    bg: 'bg-status-paused-dim'    },
   Cancelado:  { border: 'border-status-cancelled', text: 'text-status-cancelled', bg: 'bg-status-cancelled-dim' },
 };
-
-// ─── Status options ───────────────────────────────────────────────────────────
 
 export const STATUS_OPTIONS: Array<{ value: ProjectStatus | 'Todos'; label: string }> = [
   { value: 'Todos',      label: 'Todos'      },
@@ -53,9 +45,6 @@ export const STATUS_FORM_OPTIONS: ProjectStatus[] = [
   'Activo', 'En Pausa', 'Completado', 'Cancelado',
 ];
 
-// ─── Priority Tailwind classes ────────────────────────────────────────────────
-
-/** Badge display (PriorityBadge component) */
 export const PRIORITY_BADGE_CLASSES: Record<
   ProjectPriority,
   { text: string; dot: string }
@@ -65,7 +54,6 @@ export const PRIORITY_BADGE_CLASSES: Record<
   Baja:  { text: 'text-gray-500',  dot: 'bg-gray-500'  },
 };
 
-/** Form button — active state classes (includes dot bg for the priority indicator) */
 export const PRIORITY_BTN_ACTIVE: Record<
   ProjectPriority,
   { border: string; text: string; bg: string; dot: string }
@@ -77,14 +65,9 @@ export const PRIORITY_BTN_ACTIVE: Record<
 
 export const PRIORITY_OPTIONS: ProjectPriority[] = ['Alta', 'Media', 'Baja'];
 
-// ─── Avatar colour (deterministic HSL from index) ─────────────────────────────
-// Returns a CSS `hsl(...)` string. Used as a CSS custom property value so that
-// Tailwind can apply it via `bg-[hsl(var(--avatar-hue),60%,45%)]`.
 export function avatarHue(index: number): number {
   return (index * 137 + 200) % 360;
 }
-
-// ─── Form defaults ────────────────────────────────────────────────────────────
 
 export const INITIAL_FORM_VALUES = {
   title:       '',

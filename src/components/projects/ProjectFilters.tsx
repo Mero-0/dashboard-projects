@@ -10,10 +10,6 @@ interface ProjectFiltersProps {
   onStatusChange:  (status: ProjectStatus | 'Todos') => void;
 }
 
-/**
- * ProjectFilters — Client Component
- * Purely presentational; all state lives in the parent page.
- */
 export default function ProjectFilters({
   search,
   statusFilter,

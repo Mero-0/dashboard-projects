@@ -11,10 +11,6 @@ const STAT_ITEMS = [
   { key: 'paused'    as const, label: 'En Pausa',    color: 'text-status-paused'   },
 ];
 
-/**
- * ProjectStats — no 'use client'.
- * Receives pre-computed stats as props (from useMemo in the parent page).
- */
 export default function ProjectStats({ stats }: ProjectStatsProps) {
   return (
     <div className="stagger-children grid grid-cols-fit-120 gap-3 mb-7">

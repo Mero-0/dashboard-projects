@@ -1,6 +1,3 @@
-// loading.tsx — Server Component
-// Shown by Next.js (via Suspense) while the async page.tsx awaits fetchProject.
-// Mirrors the detail page layout to avoid layout shift.
 export default function ProjectDetailLoading() {
   return (
     <div className="p-8 max-w-[860px]">

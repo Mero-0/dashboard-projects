@@ -6,7 +6,6 @@ interface StatusBadgeProps {
   size?: 'sm' | 'md';
 }
 
-/** StatusBadge — no 'use client' needed (no hooks, no interactivity) */
 export default function StatusBadge({ status, size = 'sm' }: StatusBadgeProps) {
   const cls   = STATUS_BADGE_CLASSES[status];
   const label = STATUS_CONFIG[status].label;

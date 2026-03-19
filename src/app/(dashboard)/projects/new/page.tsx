@@ -1,8 +1,6 @@
 import Link from 'next/link';
 import ProjectForm from '@/components/projects/ProjectForm';
 
-// New Project Page — Server Component
-// No interactivity here — all form logic lives in <ProjectForm>.
 export default function NewProjectPage() {
   return (
     <div className="p-8 max-w-[680px]">

@@ -1,6 +1,5 @@
 import Link from 'next/link';
 
-// Global not-found — Server Component (renders WITHOUT the Sidebar)
 export default function NotFound() {
   return (
     <div className="min-h-screen flex items-center justify-center p-8 bg-canvas relative z-10">

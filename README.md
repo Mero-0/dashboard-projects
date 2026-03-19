@@ -31,7 +31,6 @@ src/
 │   ├── ui/                               # Átomos reutilizables sin lógica de negocio
 │   │   ├── StatusBadge.tsx               # Pill de estado del proyecto
 │   │   ├── PriorityBadge.tsx             # Indicador de prioridad
-│   │   └── ProgressBar.tsx               # Barra de progreso
 │   └── projects/                         # Componentes específicos del dominio
 │       ├── ProjectCard.tsx               # Tarjeta de la lista
 │       ├── ProjectDetail.tsx             # Vista de detalle completa
@@ -142,7 +141,7 @@ npm run type-check
 ### Separación de responsabilidades
 
 - **`app/`** — Solo routing. Las páginas son lo más delgadas posible.
-- **`components/ui/`** — Átomos sin lógica de negocio (`StatusBadge`, `ProgressBar`…).
+- **`components/ui/`** — Átomos sin lógica de negocio (`StatusBadge`…).
 - **`components/projects/`** — Componentes del dominio que usan los átomos.
 - **`hooks/`** — Lógica reutilizable extraída de los componentes (`useFilteredProjects`).
 - **`constants/`** — Toda configuración de display centralizada (`STATUS_CONFIG`, etc.).

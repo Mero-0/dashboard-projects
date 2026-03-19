@@ -1,7 +1,5 @@
 import Link from 'next/link';
 
-// Dashboard not-found — Server Component
-// Lives inside (dashboard)/ so it renders WITH the DashboardLayout (Sidebar visible).
 export default function DashboardNotFound() {
   return (
     <div className="flex-1 flex items-center justify-center px-8 py-12 min-h-[80vh]">

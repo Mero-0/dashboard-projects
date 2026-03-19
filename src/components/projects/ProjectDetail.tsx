@@ -8,23 +8,16 @@ import { formatDate } from '@/lib/utils';
 import { avatarHue } from '@/constants/projects';
 import StatusBadge from '@/components/ui/StatusBadge';
 import PriorityBadge from '@/components/ui/PriorityBadge';
-import ProgressBar from '@/components/ui/ProgressBar';
 
 interface ProjectDetailProps {
   staticProject: Project | null;
   id: string;
 }
 
-/**
- * ProjectDetail — Client Component
- * Checks Context first (for newly-created projects), falls back to server data.
- * Calls notFound() once hydrated if project truly doesn't exist.
- */
 export default function ProjectDetail({ staticProject, id }: ProjectDetailProps) {
   const { getProjectById, hydrated } = useProjects();
   const project = getProjectById(id) ?? staticProject;
 
-  // localStorage still loading — show minimal skeleton
   if (!project && !hydrated) {
     return (
       <div className="p-8">
@@ -34,7 +27,6 @@ export default function ProjectDetail({ staticProject, id }: ProjectDetailProps)
     );
   }
 
-  // Truly not found — triggers (dashboard)/not-found.tsx (keeps Sidebar)
   if (!project) notFound();
 
   return (
@@ -66,15 +58,6 @@ export default function ProjectDetail({ staticProject, id }: ProjectDetailProps)
 
       {/* Metrics grid */}
       <div className="stagger-children grid grid-cols-fit-160 gap-3 mb-7">
-        {/* Progress */}
-        <div className="bg-surface border border-line rounded-[10px] p-4">
-          <p className="text-[0.72rem] text-muted uppercase tracking-[0.06em] mb-2">Progreso</p>
-          <p className="font-syne text-[2rem] font-extrabold text-accent-light leading-none mb-2">
-            {project.progress}%
-          </p>
-          <ProgressBar value={project.progress} />
-        </div>
-
         {/* Team count */}
         <div className="bg-surface border border-line rounded-[10px] p-4">
           <p className="text-[0.72rem] text-muted uppercase tracking-[0.06em] mb-2">Equipo</p>

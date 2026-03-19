@@ -1,9 +1,5 @@
 'use client';
 
-// Projects List Page — Client Component
-// Needs 'use client': useState (filters), useCallback (handlers),
-// useFilteredProjects (custom hook using useMemo).
-
 import { useState, useCallback } from 'react';
 import Link from 'next/link';
 import { useProjects } from '@/context/ProjectsContext';
@@ -16,14 +12,11 @@ import ProjectFilters from '@/components/projects/ProjectFilters';
 export default function ProjectsPage() {
   const { projects } = useProjects();
 
-  // useState: controlled filter state
   const [search,       setSearch]       = useState('');
   const [statusFilter, setStatusFilter] = useState<ProjectStatus | 'Todos'>('Todos');
 
-  // Custom hook: filtered list + stats via useMemo
   const { filteredProjects, stats } = useFilteredProjects(projects, { search, statusFilter });
 
-  // useCallback: stable handlers for ProjectFilters
   const handleSearchChange = useCallback((value: string) => setSearch(value), []);
   const handleStatusChange = useCallback(
     (status: ProjectStatus | 'Todos') => setStatusFilter(status),
@@ -32,7 +25,6 @@ export default function ProjectsPage() {
 
   return (
     <div className="p-8 max-w-[1200px]">
-      {/* Page header */}
       <div className="animate-fade-up flex items-start justify-between mb-8 flex-wrap gap-4">
         <div>
           <h1 className="font-syne text-[1.75rem] font-extrabold text-primary tracking-[-0.03em] leading-[1.1] mb-1.5">

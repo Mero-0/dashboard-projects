@@ -20,9 +20,6 @@ export const metadata: Metadata = {
   description: 'Panel de gestión de proyectos moderno con Next.js 14',
 };
 
-// Root Layout — Server Component
-// Injects optimized fonts via next/font (zero layout shift) and wraps
-// the entire app in the ProjectsProvider for global state.
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="es" className={`${syne.variable} ${spaceGrotesk.variable}`}>

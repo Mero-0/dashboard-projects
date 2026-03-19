@@ -1,9 +1,5 @@
 import { Project } from '@/types';
 
-// ─── Mock Data ────────────────────────────────────────────────────────────────
-// In a real application this would be replaced by database queries or API calls.
-// The data shape matches the Project interface exactly.
-
 export const MOCK_PROJECTS: Project[] = [
   {
     id: '1',
@@ -15,7 +11,6 @@ export const MOCK_PROJECTS: Project[] = [
     date:     '2024-03-15',
     team:     ['Ana García', 'Carlos López', 'María Torres'],
     tags:     ['Next.js', 'TypeScript', 'Tailwind'],
-    progress: 65,
   },
   {
     id: '2',
@@ -27,7 +22,6 @@ export const MOCK_PROJECTS: Project[] = [
     date:     '2024-01-20',
     team:     ['Luis Martínez', 'Sofía Ramírez'],
     tags:     ['Node.js', 'Stripe', 'PostgreSQL'],
-    progress: 100,
   },
   {
     id: '3',
@@ -39,7 +33,6 @@ export const MOCK_PROJECTS: Project[] = [
     date:     '2024-02-10',
     team:     ['Pedro Jiménez', 'Laura Sánchez', 'David Chen'],
     tags:     ['React Native', 'Expo', 'Supabase'],
-    progress: 40,
   },
   {
     id: '4',
@@ -51,7 +44,6 @@ export const MOCK_PROJECTS: Project[] = [
     date:     '2024-04-01',
     team:     ['Elena Vargas', 'Tomás Herrera'],
     tags:     ['React', 'D3.js', 'Python'],
-    progress: 30,
   },
   {
     id: '5',
@@ -63,7 +55,6 @@ export const MOCK_PROJECTS: Project[] = [
     date:     '2023-11-30',
     team:     ['Roberto Fuentes'],
     tags:     ['Auth.js', 'OAuth', 'Security'],
-    progress: 100,
   },
   {
     id: '6',
@@ -75,11 +66,8 @@ export const MOCK_PROJECTS: Project[] = [
     date:     '2024-02-28',
     team:     ['Andrés Molina', 'Patricia Vega', 'Juan Reyes'],
     tags:     ['AWS', 'Terraform', 'Docker'],
-    progress: 15,
   },
 ];
-
-// ─── Data Access ──────────────────────────────────────────────────────────────
 
 export function getProjectById(id: string): Project | undefined {
   return MOCK_PROJECTS.find((p) => p.id === id);

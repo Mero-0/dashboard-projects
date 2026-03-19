@@ -10,7 +10,6 @@ interface NavItem {
   exact?: boolean;
 }
 
-// Module-level icon components — stable identity, not recreated on each render
 const FolderIcon = () => (
   <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
     <path strokeLinecap="round" strokeLinejoin="round" d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z" />
@@ -27,10 +26,6 @@ const NAV_ITEMS: NavItem[] = [
   { href: '/projects/new', label: 'Nuevo Proyecto', icon: <PlusIcon />  },
 ];
 
-/**
- * Sidebar — Client Component
- * Needs 'use client' for usePathname() to highlight the active link.
- */
 export default function Sidebar() {
   const pathname = usePathname();
   const isActive = (item: NavItem) =>
@@ -84,19 +79,6 @@ export default function Sidebar() {
           })}
         </ul>
       </nav>
-
-      {/* User footer */}
-      <div className="px-5 py-4 border-t border-line">
-        <div className="flex items-center gap-2.5">
-          <div className="w-7 h-7 rounded-full bg-gradient-to-br from-accent to-[#a78bfa] flex items-center justify-center text-[0.7rem] font-bold text-white shrink-0">
-            A
-          </div>
-          <div>
-            <p className="text-[0.8rem] font-medium text-primary leading-[1.2]">Admin</p>
-            <p className="text-[0.7rem] text-muted">admin@empresa.com</p>
-          </div>
-        </div>
-      </div>
     </aside>
   );
 }
